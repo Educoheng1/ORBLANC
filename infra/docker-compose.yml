@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: ob_db
+    environment:
+      POSTGRES_USER: ob
+      POSTGRES_PASSWORD: obpassword
+      POSTGRES_DB: obdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ob_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ob_pgdata:
+
